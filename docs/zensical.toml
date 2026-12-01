@@ -80,6 +80,27 @@ icon = "fontawesome/brands/github"
 link = "https://github.com/jonapoul"
 name = "GitHub"
 
+[project.plugins.optimize]
+
+[project.plugins.git-revision-date-localized]
+type = "date"
+
+[project.plugins.llmstxt]
+markdown_description = "Atlas is a Gradle settings plugin that generates diagrams of the dependencies between a build's subprojects, rendered with D2, Graphviz and/or Mermaid."
+full_output = "llms-full.txt"
+
+[project.plugins.llmstxt.sections]
+"Getting started" = [
+  { "index.md" = "What Atlas generates and why" },
+  { "installation.md" = "Applying the settings plugin" },
+]
+"Configuration" = [
+  { "usage-common.md" = "Project types, link types, path transforms, the index page and Gradle properties" },
+  { "usage-d2.md" = "D2 options, layout engines and the D2 executable" },
+  { "usage-graphviz.md" = "Graphviz options" },
+  { "usage-mermaid.md" = "Mermaid options" },
+]
+
 [project.markdown_extensions.pymdownx.emoji]
 emoji_index = "zensical.extensions.emoji.twemoji"
 emoji_generator = "zensical.extensions.emoji.to_svg"
