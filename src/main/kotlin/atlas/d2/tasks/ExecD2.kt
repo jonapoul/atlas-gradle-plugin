@@ -142,6 +142,9 @@ public abstract class ExecD2 : DefaultTask(), AtlasGenerationTask, TaskWithOutpu
     val result = execOperations.exec { spec ->
       spec.standardOutput = output
       spec.errorOutput = output
+      // D2 0.10.1 adds a progress bar to animated GIFs. It's meant for multi-board tours, which
+      // Atlas never makes. An env var rather than a flag, since older versions reject the flag.
+      spec.environment("D2_ANIMATE_PROGRESS", "false")
       spec.isIgnoreExitValue = true
       spec.commandLine(command)
     }
