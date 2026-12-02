@@ -24,6 +24,11 @@ for sample in sample-basic sample-d2 sample-graphviz sample-mermaid; do
   $GRADLE atlasGenerate -p "samples/$sample"
 done
 
+# ExecD2 only shows d2's output when it fails, so deprecation warnings would otherwise go unseen
+find samples -name chart-d2.d2 | while read -r chart; do
+  d2 validate --max-warnings 0 "$chart"
+done
+
 # The layout engine comparison in docs/docs/usage-d2.md is one chart drawn by each engine.
 # sample-basic configures no layout engine, so its chart source is engine-agnostic and d2 can
 # render an image per engine straight from it. It lives in the build directory because the sample
