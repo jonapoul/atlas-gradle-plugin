@@ -5,6 +5,7 @@ import assertk.assertions.containsExactly
 import assertk.assertions.isEmpty
 import atlas.d2.AsciiMode
 import atlas.d2.FileFormat
+import atlas.d2.Theme
 import atlas.d2.tasks.ExecD2.Companion.cliFlags
 import java.io.File
 import kotlin.test.Test
@@ -55,6 +56,14 @@ internal class D2CliFlagsTest {
     assertThat(cliFlags(format = FileFormat.Svg, noXmlTag = true))
       .containsExactly("--no-xml-tag=true")
     assertThat(cliFlags(format = FileFormat.Ascii, noXmlTag = true)).isEmpty()
+  }
+
+  @Test
+  fun `Themes are passed by ID`() {
+    assertThat(
+        cliFlags(format = FileFormat.Svg, theme = Theme.Aubergine, darkTheme = Theme.DarkMauve),
+      )
+      .containsExactly("--theme=7", "--dark-theme=200")
   }
 
   @Test

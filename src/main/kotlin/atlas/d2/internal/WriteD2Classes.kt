@@ -13,7 +13,6 @@ import atlas.d2.Direction
 import atlas.d2.LayoutEngine
 import atlas.d2.Location
 import atlas.d2.Position
-import atlas.d2.Theme
 import java.io.Serializable as JSerializable
 import kotlinx.serialization.Serializable as KSerializable
 
@@ -37,7 +36,6 @@ internal fun writeD2Classes(config: D2ClassesConfig): String = buildIndentedStri
 public class D2ClassesConfig(
   public val animateLinks: Boolean? = null,
   public val center: Boolean? = null,
-  public val darkTheme: Theme? = null,
   public val darkThemeOverrides: Map<String, String> = emptyMap(),
   public val direction: Direction? = null,
   public val displayLinkLabels: Boolean? = null,
@@ -50,7 +48,6 @@ public class D2ClassesConfig(
   public val position: Position? = null,
   public val rootStyle: Map<String, String> = emptyMap(),
   public val sketch: Boolean? = null,
-  public val theme: Theme? = null,
   public val themeOverrides: Map<String, String> = emptyMap(),
 ) : JSerializable
 
@@ -58,7 +55,6 @@ internal fun AtlasContext.toConfig() =
   D2ClassesConfig(
     animateLinks = d2.animateLinks.orNull,
     center = d2.center.orNull,
-    darkTheme = d2.themeDark.orNull,
     darkThemeOverrides = d2.themeDarkOverrides.properties.getOrElse(mutableMapOf()),
     direction = d2.direction.orNull,
     displayLinkLabels = config.displayLinkLabels,
@@ -71,7 +67,6 @@ internal fun AtlasContext.toConfig() =
     position = d2.groupLabelPosition.orNull,
     rootStyle = d2.rootStyle.properties.getOrElse(mutableMapOf()),
     sketch = d2.sketch.orNull,
-    theme = d2.theme.orNull,
     themeOverrides = d2.themeOverrides.properties.getOrElse(mutableMapOf()),
   )
 
@@ -196,8 +191,6 @@ private fun IndentedStringBuilder.appendVars(config: D2ClassesConfig) =
   with(config) {
     val attrs =
       mapOf<String, Any?>(
-        "theme-id" to theme?.value,
-        "dark-theme-id" to darkTheme?.value,
         "layout-engine" to layoutEngine?.value,
         "pad" to pad,
         "sketch" to sketch,

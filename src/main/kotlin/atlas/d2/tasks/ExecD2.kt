@@ -10,6 +10,7 @@ import atlas.core.tasks.AtlasGenerationTask
 import atlas.core.tasks.TaskWithOutputFile
 import atlas.d2.AsciiMode
 import atlas.d2.FileFormat
+import atlas.d2.Theme
 import atlas.d2.internal.D2SpecImpl
 import atlas.d2.internal.d2OnPath
 import atlas.d2.internal.downloadedD2
@@ -61,6 +62,10 @@ public abstract class ExecD2 : DefaultTask(), AtlasGenerationTask, TaskWithOutpu
   public abstract val scale: Property<Float>
   @get:[Input Optional]
   public abstract val timeoutSeconds: Property<Int>
+  @get:[Input Optional]
+  public abstract val theme: Property<Theme>
+  @get:[Input Optional]
+  public abstract val darkTheme: Property<Theme>
   @get:[PathSensitive(NONE) InputFile Optional]
   public abstract val fontRegular: RegularFileProperty
   @get:[PathSensitive(NONE) InputFile Optional]
@@ -119,6 +124,8 @@ public abstract class ExecD2 : DefaultTask(), AtlasGenerationTask, TaskWithOutpu
         omitVersion = omitVersion.getOrElse(false),
         scale = scale.orNull,
         timeoutSeconds = timeoutSeconds.orNull,
+        theme = theme.orNull,
+        darkTheme = darkTheme.orNull,
         fonts = fonts,
       )
 
@@ -135,6 +142,9 @@ public abstract class ExecD2 : DefaultTask(), AtlasGenerationTask, TaskWithOutpu
     val result = execOperations.exec { spec ->
       spec.standardOutput = output
       spec.errorOutput = output
+      // D2 0.10.1 adds a progress bar to animated GIFs. It's meant for multi-board tours, which
+      // Atlas never makes. An env var rather than a flag, since older versions reject the flag.
+      spec.environment("D2_ANIMATE_PROGRESS", "false")
       spec.isIgnoreExitValue = true
       spec.commandLine(command)
     }
@@ -159,6 +169,8 @@ public abstract class ExecD2 : DefaultTask(), AtlasGenerationTask, TaskWithOutpu
       omitVersion: Boolean = false,
       scale: Float? = null,
       timeoutSeconds: Int? = null,
+      theme: Theme? = null,
+      darkTheme: Theme? = null,
       fonts: Map<String, File> = emptyMap(),
     ): List<String> {
       val args = cliArguments.toMutableMap()
@@ -170,6 +182,10 @@ public abstract class ExecD2 : DefaultTask(), AtlasGenerationTask, TaskWithOutpu
       if (omitVersion) args += "omit-version" to "true"
       scale?.let { args += "scale" to it.toString() }
       timeoutSeconds?.let { args += "timeout" to it.toString() }
+      // Flags rather than d2-config keys, since D2 0.10.1 renamed the keys and older versions
+      // reject the new names
+      theme?.let { args += "theme" to it.value.toString() }
+      darkTheme?.let { args += "dark-theme" to it.value.toString() }
       fonts.forEach { (key, font) -> args += key to font.absolutePath }
 
       return args.map { (key, value) -> "--$key=$value" }
@@ -211,6 +227,8 @@ public abstract class ExecD2 : DefaultTask(), AtlasGenerationTask, TaskWithOutpu
           task.omitVersion.convention(spec.omitVersion)
           task.scale.convention(spec.scale)
           task.timeoutSeconds.convention(spec.timeout)
+          task.theme.convention(spec.theme)
+          task.darkTheme.convention(spec.themeDark)
           with(spec.fonts) {
             task.fontRegular.convention(regular)
             task.fontItalic.convention(italic)

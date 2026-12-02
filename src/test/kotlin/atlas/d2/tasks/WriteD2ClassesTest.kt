@@ -59,7 +59,6 @@ internal class WriteD2ClassesTest : ScenarioTest() {
 
     // then
     assertThat(resolve("build/atlas/classes-d2.d2").readText())
-      .contains("theme-id: 7")
       .contains(
         """
         theme-overrides: {

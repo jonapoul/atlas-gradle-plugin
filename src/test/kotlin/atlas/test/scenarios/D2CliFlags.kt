@@ -19,6 +19,8 @@ internal object D2CliFlags : D2Scenario by D2Basic {
       noXmlTag = true
       omitVersion = true
       timeout = 300
+      theme = Theme.Aubergine
+      themeDark = Theme.DarkMauve
 
       // layout engine options arrive as a read-only map, which the flags above get added to
       layoutEngine.elk {
