@@ -19,8 +19,6 @@ internal class D2PropertiesTest : ScenarioTest() {
     // then
     val classes = resolve("build/atlas/classes-d2.d2")
     assertThat(classes)
-      // the theme is an int enum, but the DSL names it, so the property takes the name too
-      .contentContains("theme-id: 201")
       // groupLabelLocation used to read a mis-keyed property, so it was silently dropped
       .contentContains("label.near: border-bottom-center")
       .contentContains("center: true")

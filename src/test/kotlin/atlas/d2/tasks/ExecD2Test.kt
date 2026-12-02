@@ -100,7 +100,7 @@ internal class ExecD2Test : ScenarioTest() {
     // Third run setting a property to change the classes file - classes are written, chart is not
     // but the output file is regenerated
     assertThatTask(":a:execD2Chart")
-      .withGradleProperty("atlas.d2.theme", 7)
+      .withGradleProperty("atlas.d2.pad", 50)
       .buildsSuccessfully()
       .taskHadResult(":writeD2Classes", SUCCESS)
       .taskHadResult(":a:writeD2Chart", UP_TO_DATE)
@@ -122,6 +122,8 @@ internal class ExecD2Test : ScenarioTest() {
       .contains("--ascii-mode=standard")
       .contains("--omit-version=true")
       .contains("--timeout=300")
+      .contains("--theme=7")
+      .contains("--dark-theme=200")
       .contains("--font-regular=$font")
       .contains("--font-mono-bold=$font")
       .contains("--elk-nodeSelfLoop=50")
