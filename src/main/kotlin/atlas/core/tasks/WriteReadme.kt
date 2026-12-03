@@ -137,14 +137,14 @@ public abstract class WriteReadme : DefaultTask(), AtlasGenerationTask, TaskWith
       "md",
       "txt" -> {
         buildString {
-          file.readLines().onEach { appendLine(it) }
+          for (line in file.readLines()) appendLine(line)
         }
       }
 
       "mmd" -> {
         buildString {
           appendLine("```mermaid")
-          file.readLines().forEach { appendLine(it) }
+          for (line in file.readLines()) appendLine(line)
           appendLine("```")
         }
       }
