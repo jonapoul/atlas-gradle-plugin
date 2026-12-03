@@ -182,6 +182,6 @@ internal abstract class ChartWriter {
 
   internal companion object {
     internal val SUPPORTED_CHAR_REGEX: Regex =
-      "^[a-zA-Z\\u0080-\\u00FF_][a-zA-Z\\u0080-\\u00FF_0-9]*$".toRegex()
+      """^[a-zA-Z\u0080-\u00FF_][a-zA-Z\u0080-\u00FF_0-9]*$""".toRegex()
   }
 }

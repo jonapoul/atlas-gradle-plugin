@@ -68,7 +68,7 @@ internal fun createProjectLinks(
   val map = hashMapOf<String, List<String>>()
   project.configurations.filterUseful(ignoredConfigs).forEach { c ->
     c.dependencies.filterIsInstance<ProjectDependency>().forEach { p ->
-      map[p.path] = map.getOrElse(p.path) { listOf() } + c.name
+      map[p.path] = map.getOrElse(p.path) { emptyList() } + c.name
     }
   }
   map

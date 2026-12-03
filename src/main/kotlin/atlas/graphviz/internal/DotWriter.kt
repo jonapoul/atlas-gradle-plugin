@@ -53,7 +53,7 @@ internal data class DotWriter(
           "color" to type?.color,
           "label" to if (displayLinkLabels) type?.displayName else null,
         ) + type?.properties(Graphviz)
-      appendLine("\"$fromPath\" -> \"$toPath\"$attrs")
+      appendLine(""""$fromPath" -> "$toPath"$attrs""")
     }
   }
 
