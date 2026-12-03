@@ -49,4 +49,10 @@ private inline fun <T : Any> IGradleProperties.prop(
   default: T?,
   crossinline parse: (String) -> T,
 ): Provider<T> =
-  providers.gradleProperty(key).map { value -> parse(value) }.orElse(providers.provider { default })
+  providers.gradleProperty(key).map { value -> parse(value) }.orElse(fallback(default))
+
+// Kept out of the inline prop: Kotlin 2.5 references a non-capturing lambda's original class from
+// cross-package inline call sites, and that class is package-private.
+internal fun <T : Any> IGradleProperties.fallback(default: T?): Provider<T> = providers.provider {
+  default
+}
