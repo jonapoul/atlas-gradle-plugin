@@ -69,7 +69,7 @@ public abstract class WriteMarkdownLegend : DefaultTask(), TaskWithOutputFile, A
       val value =
         type.color?.let { color ->
           val url = "https://img.shields.io/badge/-%20-${parseColor(color)}?style=flat-square"
-          "<img src=\"$url\" height=\"30\" width=\"100\">"
+          """<img src="$url" height="30" width="100">"""
         } ?: "<no color>"
 
       appendLine("| ${type.name} | $value |")

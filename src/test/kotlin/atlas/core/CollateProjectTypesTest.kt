@@ -16,7 +16,6 @@ import blueprint.test.Scenario
 import blueprint.test.assertThatTask
 import blueprint.test.buildsSuccessfully
 import blueprint.test.taskSucceeded
-import blueprint.test.withArguments
 import kotlin.test.Test
 
 internal class CollateProjectTypesTest : ScenarioTest() {
