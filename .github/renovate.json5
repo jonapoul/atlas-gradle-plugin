@@ -2,6 +2,7 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   extends: [
     "github>jonapoul/renovate-config:default.json5",
+    "github>jonapoul/renovate-config:weekly.json5",
   ],
   "labels": [
     "dependencies"
@@ -22,28 +23,5 @@
       // The file holds a bare version, but D2 tags its releases with a v prefix
       "extractVersionTemplate": "^v(?<version>.+)$",
     },
-  ],
-  "packageRules": [
-    {
-      // The gradle image is used by both docker/Dockerfile and the container in release.yml, which are handled by
-      // different managers. Group them so the two references can't drift apart. Schedule is set explicitly here to
-      // override the default github-actions rule, otherwise the group would have two conflicting schedules
-      "matchDatasources": [
-        "docker"
-      ],
-      "matchPackageNames": [
-        "gradle"
-      ],
-      "groupName": "gradle docker image",
-      "schedule": [
-        "at any time"
-      ]
-    },
-    {
-      "matchFileNames": [
-        "docs/requirements.txt"
-      ],
-      "groupName": "zensical"
-    }
   ]
 }
