@@ -122,8 +122,12 @@ private val PLUGIN_MANAGEMENT_KTS =
   """
   pluginManagement {
     repositories {
-      mavenCentral()
       google()
+      maven {
+        name = "MavenCentralMirror"
+        setUrl("https://maven-central.storage-download.googleapis.com/maven2/")
+      }
+      mavenCentral()
       gradlePluginPortal()
     }
   }
@@ -135,6 +139,10 @@ private val DEPENDENCY_RESOLUTION_MANAGEMENT_KTS =
   dependencyResolutionManagement {
     repositories {
       google()
+      maven {
+        name = "MavenCentralMirror"
+        setUrl("https://maven-central.storage-download.googleapis.com/maven2/")
+      }
       mavenCentral()
     }
   }
