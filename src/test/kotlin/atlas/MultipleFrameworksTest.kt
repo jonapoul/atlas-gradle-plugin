@@ -35,8 +35,8 @@ internal class MultipleFrameworksTest : ScenarioTest() {
 
     // then
     assertThat(resolve("a/README.md"))
-      .contentContains("![chart](chart-d2.svg)")
-      .contentContains("![chart](chart-graphviz.svg)")
+      .contentContains("![Dependency chart for :a](chart-d2.svg)")
+      .contentContains("![Dependency chart for :a](chart-graphviz.svg)")
       .contentContains("```mermaid")
   }
 }
