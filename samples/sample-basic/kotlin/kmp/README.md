@@ -1,11 +1,11 @@
 # kotlin:kmp
 
 <!--region chart-->
-![chart](chart-d2.svg)
+![Dependency chart for :kotlin:kmp](chart-d2.svg)
 
-![chart](chart-graphviz.svg)
+![Dependency chart for :kotlin:kmp](chart-graphviz.svg)
 
-![legend](../../atlas/legend-graphviz.svg)
+![Legend](../../atlas/legend-graphviz.svg)
 
 ```mermaid
 graph TD

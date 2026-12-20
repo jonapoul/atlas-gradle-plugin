@@ -1,5 +1,5 @@
 # sample-app-android
 
 <!--region chart-->
-![chart](chart-d2.svg)
+![Dependency chart for :module-android:app](chart-d2.svg)
 <!--endregion-->

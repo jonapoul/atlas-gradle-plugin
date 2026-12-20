@@ -1,11 +1,11 @@
 # android:lib
 
 <!--region chart-->
-![chart](chart-d2.svg)
+![Dependency chart for :android:lib](chart-d2.svg)
 
-![chart](chart-graphviz.svg)
+![Dependency chart for :android:lib](chart-graphviz.svg)
 
-![legend](../../atlas/legend-graphviz.svg)
+![Legend](../../atlas/legend-graphviz.svg)
 
 ```mermaid
 graph TD

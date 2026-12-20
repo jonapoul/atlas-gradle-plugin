@@ -1,5 +1,5 @@
 # sample-lib-kotlin-mp
 
 <!--region chart-->
-![chart](chart-d2.svg)
+![Dependency chart for :module-kotlin:kmp](chart-d2.svg)
 <!--endregion-->

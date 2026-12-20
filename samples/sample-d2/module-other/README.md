@@ -1,5 +1,5 @@
 # module-other
 
 <!--region chart-->
-![chart](chart-d2.svg)
+![Dependency chart for :module-other](chart-d2.svg)
 <!--endregion-->
