@@ -92,7 +92,7 @@ private fun IndentedStringBuilder.appendClass(type: ProjectType) =
     indent {
       val properties = mapOf("style.fill" to color) + type.properties(D2)
       properties.sortedByKeys().forEach { (key, value) ->
-        appendLine("$key: \"$value\"")
+        appendLine("$key: ${d2Value(key, value)}")
       }
     }
     appendLine("}")
@@ -102,12 +102,17 @@ private fun IndentedStringBuilder.appendLink(config: D2ClassesConfig, type: Link
   appendLine("${type.classId} {")
   indent {
     for ((key, value) in linkAttributes(config, type)) {
-      val quoted = if (key == "label") value.d2Quoted() else "\"$value\""
-      appendLine("$key: $quoted")
+      appendLine("$key: ${d2Value(key, value)}")
     }
   }
   appendLine("}")
 }
+
+// Free text, so read literally rather than risk a quote or a `$` breaking the file
+private fun d2Value(key: String, value: String): String =
+  if (key in FREE_TEXT_KEYS) value.d2Quoted() else "\"$value\""
+
+private val FREE_TEXT_KEYS = setOf("label", "tooltip")
 
 private fun linkAttributes(config: D2ClassesConfig, link: LinkType): List<Pair<String, String>> {
   val attrs = mutableMapOf<String, String>()

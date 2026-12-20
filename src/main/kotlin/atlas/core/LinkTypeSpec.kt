@@ -139,6 +139,9 @@ public interface LinkTypeSpec : StyleSpec {
   /** The size of the link's label text, if [AtlasExtension.displayLinkLabels] is enabled. */
   public var fontSize: String?
 
+  /** Text shown when hovering over the link. Only shows in SVGs. */
+  public var tooltip: String?
+
   // -----------------------------------------------------------------------------------------
   // D2 and Mermaid
   // -----------------------------------------------------------------------------------------
@@ -371,9 +374,6 @@ public interface LinkTypeSpec : StyleSpec {
 
   /** [https://graphviz.org/docs/attrs/target/](https://graphviz.org/docs/attrs/target/) */
   public var target: String?
-
-  /** [https://graphviz.org/docs/attrs/tooltip/](https://graphviz.org/docs/attrs/tooltip/) */
-  public var tooltip: String?
 
   /** [https://graphviz.org/docs/attrs/url/](https://graphviz.org/docs/attrs/url/) */
   public var url: String?

@@ -164,6 +164,13 @@ public interface ProjectTypeSpec : StyleSpec {
   public var fontSize: String?
 
   // -----------------------------------------------------------------------------------------
+  // D2 and Graphviz
+  // -----------------------------------------------------------------------------------------
+
+  /** Text shown when hovering over the node. Only shows in SVGs. */
+  public var tooltip: String?
+
+  // -----------------------------------------------------------------------------------------
   // D2 and Mermaid
   // -----------------------------------------------------------------------------------------
 
@@ -343,9 +350,6 @@ public interface ProjectTypeSpec : StyleSpec {
 
   /** [https://graphviz.org/docs/attrs/target/](https://graphviz.org/docs/attrs/target/) */
   public var target: String?
-
-  /** [https://graphviz.org/docs/attrs/tooltip/](https://graphviz.org/docs/attrs/tooltip/) */
-  public var tooltip: String?
 
   /** [https://graphviz.org/docs/attrs/URL/](https://graphviz.org/docs/attrs/URL/) */
   public var url: String?
