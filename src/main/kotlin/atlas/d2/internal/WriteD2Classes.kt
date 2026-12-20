@@ -117,8 +117,8 @@ private fun IndentedStringBuilder.appendLink(config: D2ClassesConfig, type: Link
 }
 
 // Free text, so read literally rather than risk a quote or a `$` breaking the file
-private fun d2Value(key: String, value: String): String =
-  if (key in FREE_TEXT_KEYS) value.d2Quoted() else "\"$value\""
+private fun d2Value(key: String, value: String?): String =
+  if (value != null && key in FREE_TEXT_KEYS) value.d2Quoted() else "\"$value\""
 
 private val FREE_TEXT_KEYS = setOf("label", "tooltip")
 
