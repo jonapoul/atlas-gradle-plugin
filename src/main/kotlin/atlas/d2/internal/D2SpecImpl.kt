@@ -152,7 +152,7 @@ internal class D2LayoutEngineSpecImpl(
   override val layoutEngine = objects.enum(gradleProperties.layoutEngine)
   override val dagre = D2DagreSpecImpl(this)
   override val elk = D2ElkSpecImpl(this)
-  override val tala = D2TalaSpecImpl(this)
+  override val tala = D2TalaSpecImpl(this, objects, providers)
 
   override fun dagre(config: Action<D2DagreSpec>?) {
     layoutEngine.set(Dagre)
@@ -211,7 +211,17 @@ internal class D2DagreSpecImpl(parent: InternalPropertiesSpec) :
   override var edgeSep by int("dagre-edgesep")
 }
 
-internal class D2TalaSpecImpl(parent: InternalPropertiesSpec) :
-  D2TalaSpec, InternalPropertiesSpec by parent.child("tala") {
+internal class D2TalaSpecImpl(
+  parent: InternalPropertiesSpec,
+  objects: ObjectFactory,
+  providers: ProviderFactory,
+) : D2TalaSpec, InternalPropertiesSpec by parent.child("tala") {
   override var seeds by longList("tala-seeds")
+
+  // Written into the classes file rather than passed as CLI flags, so kept apart from the rest
+  internal val layout: InternalPropertiesSpec =
+    PropertiesSpecImpl(objects, providers, gradlePropertyPrefix)
+
+  override var hierarchical by layout.bool("hierarchical")
+  override var orthogonal by layout.bool("orthogonal")
 }

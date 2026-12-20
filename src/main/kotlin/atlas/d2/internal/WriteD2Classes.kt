@@ -40,9 +40,11 @@ public class D2ClassesConfig(
   public val direction: Direction? = null,
   public val displayLinkLabels: Boolean? = null,
   public val globalProps: Map<String, String>? = null,
+  public val hierarchical: Boolean? = null,
   public val layoutEngine: LayoutEngine? = null,
   public val linkTypes: List<LinkType> = emptyList(),
   public val location: Location? = null,
+  public val orthogonal: Boolean? = null,
   public val projectTypes: List<ProjectType> = emptyList(),
   public val pad: Int? = null,
   public val position: Position? = null,
@@ -59,9 +61,11 @@ internal fun AtlasContext.toConfig() =
     direction = d2.direction.orNull,
     displayLinkLabels = config.displayLinkLabels,
     globalProps = d2.globalProps.properties.orNull,
+    hierarchical = d2.layoutEngine.tala.hierarchical,
     layoutEngine = d2.layoutEngine.layoutEngine.orNull,
     linkTypes = linkTypes,
     location = d2.groupLabelLocation.orNull,
+    orthogonal = d2.layoutEngine.tala.orthogonal,
     projectTypes = projectTypes,
     pad = d2.pad.orNull,
     position = d2.groupLabelPosition.orNull,
@@ -182,6 +186,7 @@ private fun IndentedStringBuilder.appendGroupLabelSpecifier(config: D2ClassesCon
 private fun IndentedStringBuilder.appendStyles(config: D2ClassesConfig) =
   with(config) {
     direction?.let { appendLine("direction: $it") }
+    appendLayout(config)
 
     if (rootStyle.isEmpty()) return@with
     appendLine("style: {")
@@ -191,6 +196,16 @@ private fun IndentedStringBuilder.appendStyles(config: D2ClassesConfig) =
       }
     }
     appendLine("}")
+  }
+
+private fun IndentedStringBuilder.appendLayout(config: D2ClassesConfig) =
+  with(config) {
+    if (layoutEngine != LayoutEngine.Tala || hierarchical != true) return@with
+    if (orthogonal == null) {
+      appendLine("layout: hierarchical")
+    } else {
+      appendLine("layout: hierarchical { orthogonal: $orthogonal }")
+    }
   }
 
 private fun IndentedStringBuilder.appendVars(config: D2ClassesConfig) =

@@ -523,6 +523,8 @@ atlas {
 
       tala {
         seeds = listOf(1L, 2L, 3L)
+        hierarchical = false
+        orthogonal = true // only used when hierarchical is true
       }
     }
   }
@@ -533,7 +535,7 @@ Defines the underlying engine used by D2 to organise the project nodes in each c
 
 - **Dagre**: default option.
 - **Elk**: Framework from Eclipse for diagram generation - also supported by [Mermaid](usage-mermaid.md). Charts with lots of links get tall, because each link between two layers adds `edgeEdgeBetweenLayers` of space. Lowering it, or turning on `mergeEdges`, tightens them up. Everything below `nodeSelfLoop` in the example needs D2 0.10.0 or newer, and older versions fail on the unknown flag.
-- **Tala**: D2's own engine, built for software architecture diagrams. It was a paid closed-source plugin until D2 0.9.0, which open sourced it and bundled it into the standard installation, so it now works out of the box. Its only setting is `seeds`: D2 lays the chart out once per seed and keeps the best complete result, so more seeds gives a tidier chart and a slower build. Layout is deterministic for a given set of seeds, which matters if you commit your charts. D2 takes at most 16 of them.
+- **Tala**: D2's own engine, built for software architecture diagrams. It was a paid closed-source plugin until D2 0.9.0, which open sourced it and bundled it into the standard installation, so it now works out of the box. `seeds` makes D2 lay the chart out once per seed and keep the best complete result, so more seeds gives a tidier chart and a slower build. Layout is deterministic for a given set of seeds, which matters if you commit your charts. D2 takes at most 16 of them. `hierarchical` arranges projects in levels, which suits a dependency graph, and `orthogonal = false` draws its links as straight lines and curves rather than right angles. Both need D2 0.12.0 or newer.
 
 Screenshots below are with all default settings.
 
