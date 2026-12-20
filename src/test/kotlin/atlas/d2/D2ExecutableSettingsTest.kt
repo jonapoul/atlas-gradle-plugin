@@ -16,7 +16,7 @@ internal class D2ExecutableSettingsTest : ScenarioTest() {
     assertThatTask("help")
       .withGradleProperty("atlas.d2.executableSource", "path")
       .buildsSuccessfully()
-      .outputContains("Settings repositories: [Google, MavenRepo]")
+      .outputContains("Settings repositories: [Google, MavenCentralMirror, MavenRepo]")
       .outputDoesNotContain("atlasD2Releases")
   }
 
@@ -40,6 +40,8 @@ internal class D2ExecutableSettingsTest : ScenarioTest() {
     assertThatTask("help")
       .withGradleProperty("atlas.d2.executableSource", "download")
       .buildsSuccessfully()
-      .outputContains("Settings repositories: [Google, MavenRepo, atlasD2Releases]")
+      .outputContains(
+        "Settings repositories: [Google, MavenCentralMirror, MavenRepo, atlasD2Releases]",
+      )
   }
 }
