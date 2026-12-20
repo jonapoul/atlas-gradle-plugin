@@ -29,6 +29,8 @@ internal class D2GradleProperties(override val providers: ProviderFactory) : IGr
   val executableSource: Provider<ExecutableSource> =
     enum("atlas.d2.executableSource", default = Auto)
   val fileFormat: Provider<FileFormat> = enum("atlas.d2.fileFormat", default = Svg)
+  val groupGridColumns: Provider<Int> = int("atlas.d2.groupGridColumns", default = null)
+  val groupGridGap: Provider<Int> = int("atlas.d2.groupGridGap", default = null)
   val groupLabelLocation: Provider<Location> = enum("atlas.d2.groupLabelLocation", default = null)
   val groupLabelPosition: Provider<Position> = enum("atlas.d2.groupLabelPosition", default = null)
   val layoutEngine: Provider<LayoutEngine> = enum("atlas.d2.layoutEngine", default = null)

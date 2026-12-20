@@ -269,6 +269,23 @@ For reference, an ASCII chart looks like below. It (hopefully obviously) doesn't
          └───────┘     └────────────┘
 ```
 
+### groupGridColumns & groupGridGap
+
+``` kotlin
+atlas {
+  groupProjects = true
+
+  d2 {
+    groupGridColumns = 3
+    groupGridGap = 20
+  }
+}
+```
+
+Lays out the projects inside each group as a grid, rather than following the chart's layout. This tidies up groups of sibling projects with few links between them, like a `:feature` directory full of independent modules. `groupGridGap` is the space between cells, and defaults to 40.
+
+Only does anything if `atlas.groupProjects = true`, and needs D2 0.12.0 or newer.
+
 ### groupLabelLocation & groupLabelPosition
 
 ``` kotlin

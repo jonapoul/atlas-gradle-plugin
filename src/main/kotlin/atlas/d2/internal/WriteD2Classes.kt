@@ -40,6 +40,8 @@ public class D2ClassesConfig(
   public val direction: Direction? = null,
   public val displayLinkLabels: Boolean? = null,
   public val globalProps: Map<String, String>? = null,
+  public val groupGridColumns: Int? = null,
+  public val groupGridGap: Int? = null,
   public val hierarchical: Boolean? = null,
   public val layoutEngine: LayoutEngine? = null,
   public val linkTypes: List<LinkType> = emptyList(),
@@ -61,6 +63,8 @@ internal fun AtlasContext.toConfig() =
     direction = d2.direction.orNull,
     displayLinkLabels = config.displayLinkLabels,
     globalProps = d2.globalProps.properties.orNull,
+    groupGridColumns = d2.groupGridColumns.orNull,
+    groupGridGap = d2.groupGridGap.orNull,
     hierarchical = d2.layoutEngine.tala.hierarchical,
     layoutEngine = d2.layoutEngine.layoutEngine.orNull,
     linkTypes = linkTypes,
@@ -150,9 +154,19 @@ private fun linkAttributes(config: D2ClassesConfig, link: LinkType): List<Pair<S
 
 private fun IndentedStringBuilder.appendContainer(config: D2ClassesConfig) {
   appendLine("$CONTAINER_CLASS {")
-  indent { appendGroupLabelSpecifier(config) }
+  indent {
+    appendGroupLabelSpecifier(config)
+    appendGroupGrid(config)
+  }
   appendLine("}")
 }
+
+private fun IndentedStringBuilder.appendGroupGrid(config: D2ClassesConfig) =
+  with(config) {
+    val columns = groupGridColumns ?: return@with
+    val gap = groupGridGap?.let { "; gap: $it" }.orEmpty()
+    appendLine("layout: grid { columns: $columns$gap }")
+  }
 
 private fun IndentedStringBuilder.appendHidden() {
   appendLine("$HIDDEN_CLASS {")

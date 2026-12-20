@@ -126,6 +126,24 @@ public interface D2Spec : AtlasSpec {
   public val fileFormat: Property<FileFormat>
 
   /**
+   * Lays out the projects inside each group as a grid with this many columns, rather than following
+   * the chart's layout. Tidies up groups of sibling projects with few links between them. Only used
+   * when [atlas.core.AtlasExtension.groupProjects] is true. Unset by default. Requires D2 0.12.0 or
+   * newer.
+   *
+   * Also controlled by the `atlas.d2.groupGridColumns` Gradle property.
+   */
+  public val groupGridColumns: Property<Int>
+
+  /**
+   * Space between the cells of each group's grid, in pixels. Only used when [groupGridColumns] is
+   * set. Unset by default, so D2 uses its own default of 40.
+   *
+   * Also controlled by the `atlas.d2.groupGridGap` Gradle property.
+   */
+  public val groupGridGap: Property<Int>
+
+  /**
    * Whether group labels sit inside, outside or on the border of their group. Only used when
    * [atlas.core.AtlasExtension.groupProjects] is true.
    *

@@ -8,6 +8,8 @@ internal object D2ConfiguredByProperties : Scenario by D2Basic {
     """
     atlas.d2.center=true
     atlas.d2.direction=down
+    atlas.d2.groupGridColumns=2
+    atlas.d2.groupGridGap=20
     atlas.d2.groupLabelLocation=border
     atlas.d2.groupLabelPosition=bottom-center
     atlas.d2.pad=5

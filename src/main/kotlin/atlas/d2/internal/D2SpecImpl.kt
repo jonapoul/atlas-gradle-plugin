@@ -56,6 +56,8 @@ internal class D2SpecImpl(
   override val executable: RegularFileProperty = objects.fileProperty()
   override val executableSource = objects.enum(properties.executableSource)
   override val fileFormat = objects.enum(properties.fileFormat)
+  override val groupGridColumns = objects.int(properties.groupGridColumns)
+  override val groupGridGap = objects.int(properties.groupGridGap)
   override val groupLabelLocation = objects.enum(properties.groupLabelLocation)
   override val groupLabelPosition = objects.enum(properties.groupLabelPosition)
   override val intermediateFilesInBuildDir = objects.bool(properties.intermediateFilesInBuildDir)
