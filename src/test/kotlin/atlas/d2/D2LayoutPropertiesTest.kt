@@ -6,6 +6,7 @@ import atlas.test.ScenarioTest
 import atlas.test.contains
 import atlas.test.resolve
 import atlas.test.scenarios.D2LayoutFromProperties
+import atlas.test.scenarios.D2TalaHierarchyFromProperties
 import atlas.test.writeFakeD2
 import blueprint.test.assertThatTask
 import blueprint.test.buildsSuccessfully
@@ -33,4 +34,20 @@ internal class D2LayoutPropertiesTest : ScenarioTest() {
       .contains("--elk-nodeSelfLoop=25")
       .doesNotContain("--elk-nodeSelfLoop=99")
   }
+
+  @Test
+  fun `TALA hierarchy goes in the classes file rather than the command`() =
+    D2TalaHierarchyFromProperties {
+      rootDir.writeFakeD2()
+
+      // when
+      assertThatTask(":a:execD2Chart").buildsSuccessfully().taskSucceeded(":a:execD2Chart")
+
+      // then
+      assertThat(resolve("build/atlas/classes-d2.d2"))
+        .contentContains("layout: hierarchical { orthogonal: false }")
+
+      val args = resolve("a/chart-d2.txt").readText()
+      assertThat(args).contains("--tala-seeds=1,2").doesNotContain("hierarchical")
+    }
 }
