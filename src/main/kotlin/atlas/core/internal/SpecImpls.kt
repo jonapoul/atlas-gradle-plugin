@@ -206,6 +206,7 @@ constructor(
   override var borderRadius by styleProperties.int(D2 to "style.border-radius")
   override var doubleBorder by styleProperties.bool(D2 to "style.double-border")
   override var fillPattern by styleProperties.enum<FillPattern>(D2 to "style.fill-pattern")
+  override var fillPatternColor by styleProperties.string(D2 to "style.fill-pattern.color")
   override var font by styleProperties.enum<Font>(D2 to "style.font")
   override var italic by styleProperties.bool(D2 to "style.italic")
   override var multiple by styleProperties.bool(D2 to "style.multiple")

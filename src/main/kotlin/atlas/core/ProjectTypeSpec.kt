@@ -196,6 +196,12 @@ public interface ProjectTypeSpec : StyleSpec {
   /** A texture drawn over the node's background. */
   public var fillPattern: FillPattern?
 
+  /**
+   * The color of [fillPattern]. Only applies to [FillPattern.Dots] and [FillPattern.Lines].
+   * Requires D2 0.11.0 or newer.
+   */
+  public var fillPatternColor: String?
+
   /** The font of the node's label text. */
   public var font: Font?
 

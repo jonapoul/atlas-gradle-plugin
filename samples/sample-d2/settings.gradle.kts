@@ -85,7 +85,10 @@ atlas {
       multiple = true
       italic = true
     }
-    kotlinJvm { fillPattern = FillPattern.Lines }
+    kotlinJvm {
+      fillPattern = FillPattern.Lines
+      fillPatternColor = "white"
+    }
     java { animated = true }
     other()
   }

@@ -360,6 +360,7 @@ public abstract interface class atlas/core/ProjectTypeSpec : atlas/core/StyleSpe
 	public abstract fun getDoubleBorder ()Ljava/lang/Boolean;
 	public abstract fun getFill ()Ljava/lang/String;
 	public abstract fun getFillPattern ()Latlas/d2/FillPattern;
+	public abstract fun getFillPatternColor ()Ljava/lang/String;
 	public abstract fun getFixedSize ()Ljava/lang/String;
 	public abstract fun getFont ()Latlas/d2/Font;
 	public abstract fun getFontColor ()Ljava/lang/String;
@@ -428,6 +429,7 @@ public abstract interface class atlas/core/ProjectTypeSpec : atlas/core/StyleSpe
 	public abstract fun setDoubleBorder (Ljava/lang/Boolean;)V
 	public abstract fun setFill (Ljava/lang/String;)V
 	public abstract fun setFillPattern (Latlas/d2/FillPattern;)V
+	public abstract fun setFillPatternColor (Ljava/lang/String;)V
 	public abstract fun setFixedSize (Ljava/lang/String;)V
 	public abstract fun setFont (Latlas/d2/Font;)V
 	public abstract fun setFontColor (Ljava/lang/String;)V
