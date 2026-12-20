@@ -771,13 +771,13 @@ public abstract interface class atlas/d2/D2RootStyleSpec : atlas/core/Properties
 	public abstract fun getFillPattern ()Latlas/d2/FillPattern;
 	public abstract fun getStroke ()Ljava/lang/String;
 	public abstract fun getStrokeDash ()Ljava/lang/Integer;
-	public abstract fun getStrokeWidth ()Ljava/lang/Integer;
+	public abstract fun getStrokeWidth ()Ljava/lang/Number;
 	public abstract fun setDoubleBorder (Ljava/lang/Boolean;)V
 	public abstract fun setFill (Ljava/lang/String;)V
 	public abstract fun setFillPattern (Latlas/d2/FillPattern;)V
 	public abstract fun setStroke (Ljava/lang/String;)V
 	public abstract fun setStrokeDash (Ljava/lang/Integer;)V
-	public abstract fun setStrokeWidth (Ljava/lang/Integer;)V
+	public abstract fun setStrokeWidth (Ljava/lang/Number;)V
 }
 
 public final class atlas/d2/D2RootStyleSpec$DefaultImpls {

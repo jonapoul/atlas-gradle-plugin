@@ -285,11 +285,11 @@ public interface D2RootStyleSpec : PropertiesSpec {
   public var stroke: String?
 
   /**
-   * The width of the chart's border.
+   * The width of the chart's border, from 0 to 15. Decimals like `1.5` need D2 0.11.0 or newer.
    *
    * Also controlled by the `atlas.d2.rootStyle.strokeWidth` Gradle property.
    */
-  public var strokeWidth: Int?
+  public var strokeWidth: Number?
 
   /**
    * Draws the chart's border as a dashed line, with this as the gap between dashes.

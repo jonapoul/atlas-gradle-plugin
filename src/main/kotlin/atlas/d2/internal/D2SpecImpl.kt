@@ -9,6 +9,7 @@ import atlas.core.internal.float
 import atlas.core.internal.int
 import atlas.core.internal.intEnum
 import atlas.core.internal.longList
+import atlas.core.internal.number
 import atlas.core.internal.string
 import atlas.d2.ArrowType
 import atlas.d2.D2DagreSpec
@@ -102,7 +103,7 @@ internal open class D2RootStyleSpecImpl(objects: ObjectFactory, providers: Provi
   override var fill by string("fill")
   override var fillPattern by enum<FillPattern>("fill-pattern")
   override var stroke by string("stroke")
-  override var strokeWidth by int("stroke-width")
+  override var strokeWidth by number("stroke-width")
   override var strokeDash by int("stroke-dash")
   override var doubleBorder by bool("double-border")
 }
