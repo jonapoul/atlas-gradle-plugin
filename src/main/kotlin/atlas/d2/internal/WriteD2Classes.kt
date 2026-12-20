@@ -123,7 +123,8 @@ private fun linkAttributes(config: D2ClassesConfig, link: LinkType): List<Pair<S
     Dashed -> attrs["style.stroke-dash"] = "4"
     Dotted -> attrs["style.stroke-dash"] = "2"
     Invisible -> attrs["style.opacity"] = "0"
-    Bold -> attrs["style.stroke-width"] = "3"
+    // D2 0.11 thinned the default stroke from 2 to 1.5, so this keeps bold links in proportion
+    Bold -> attrs["style.stroke-width"] = "2.5"
     // D2 has no tapered links, so they're drawn like any other solid one
     Solid,
     Tapered,

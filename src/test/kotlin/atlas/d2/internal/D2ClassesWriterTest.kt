@@ -2,6 +2,7 @@ package atlas.d2.internal
 
 import assertk.assertThat
 import atlas.core.Framework
+import atlas.core.LinkStyle
 import atlas.core.LinkType
 import atlas.core.ProjectType
 import blueprint.test.isEqualToTrimmed
@@ -27,6 +28,29 @@ internal class D2ClassesWriterTest {
           }
           link-api {
             tooltip: 'It''s "$1"'
+          }
+          container {
+          }
+          hidden {
+            style.opacity: 0
+          }
+        }
+        """
+          .trimIndent(),
+      )
+  }
+
+  @Test
+  fun `Bold links are drawn thicker than D2's default stroke`() {
+    val config =
+      D2ClassesConfig(linkTypes = listOf(LinkType(configuration = "api", style = LinkStyle.Bold)))
+
+    assertThat(writeD2Classes(config))
+      .isEqualToTrimmed(
+        """
+        classes: {
+          link-api {
+            style.stroke-width: "2.5"
           }
           container {
           }
