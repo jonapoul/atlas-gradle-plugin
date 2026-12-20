@@ -8,13 +8,14 @@ apply("gradle/repositories.gradle.kts")
 
 pluginManagement {
   repositories {
+    mavenLocal { content { includeVersionByRegex(".*", ".*", ".*-LOCAL") } }
     google {
       mavenContent {
         includeGroupByRegex(".*android.*")
         includeGroupByRegex(".*google.*")
       }
     }
-    mavenCentral()
+    maven("https://maven-central.storage-download.googleapis.com/maven2/")
     gradlePluginPortal()
     maven("https://central.sonatype.com/repository/maven-snapshots/") {
       mavenContent { snapshotsOnly() }
@@ -43,12 +44,4 @@ if (url.isPresent && cacheBucket.isPresent) {
   }
 } else {
   logger.warn("Remote caching disabled!")
-}
-
-dependencyResolutionManagement {
-  repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
-  repositories {
-    google()
-    mavenCentral()
-  }
 }
