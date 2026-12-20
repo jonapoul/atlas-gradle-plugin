@@ -332,9 +332,9 @@ internal class D2WriterTest {
         'feature': ':feature' {
           class: container
           'Label': ':Label'
-          'grid-map': ':grid-map'
-          'layout': ':layout'
           'style': ':style'
+          'layout': ':layout'
+          'grid-map': ':grid-map'
         }
         'feature'.'style' -> 'feature'.'Label' { class: link-implementation }
         'feature'.'style' -> 'feature'.'grid-map' { class: link-implementation }
