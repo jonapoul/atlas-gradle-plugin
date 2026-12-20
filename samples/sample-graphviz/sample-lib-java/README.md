@@ -1,7 +1,7 @@
 # sample-lib-java
 
 <!--region chart-->
-![chart](chart-graphviz.svg)
+![Dependency chart for :sample-lib-java](chart-graphviz.svg)
 
-![legend](../atlas/legend-graphviz.svg)
+![Legend](../atlas/legend-graphviz.svg)
 <!--endregion-->

@@ -1,5 +1,5 @@
 # sample-lib-android
 
 <!--region chart-->
-![chart](chart-d2.svg)
+![Dependency chart for :module-android:lib](chart-d2.svg)
 <!--endregion-->

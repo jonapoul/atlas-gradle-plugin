@@ -9,6 +9,7 @@ import atlas.core.internal.float
 import atlas.core.internal.int
 import atlas.core.internal.intEnum
 import atlas.core.internal.longList
+import atlas.core.internal.number
 import atlas.core.internal.string
 import atlas.d2.ArrowType
 import atlas.d2.D2DagreSpec
@@ -55,6 +56,8 @@ internal class D2SpecImpl(
   override val executable: RegularFileProperty = objects.fileProperty()
   override val executableSource = objects.enum(properties.executableSource)
   override val fileFormat = objects.enum(properties.fileFormat)
+  override val groupGridColumns = objects.int(properties.groupGridColumns)
+  override val groupGridGap = objects.int(properties.groupGridGap)
   override val groupLabelLocation = objects.enum(properties.groupLabelLocation)
   override val groupLabelPosition = objects.enum(properties.groupLabelPosition)
   override val intermediateFilesInBuildDir = objects.bool(properties.intermediateFilesInBuildDir)
@@ -102,7 +105,7 @@ internal open class D2RootStyleSpecImpl(objects: ObjectFactory, providers: Provi
   override var fill by string("fill")
   override var fillPattern by enum<FillPattern>("fill-pattern")
   override var stroke by string("stroke")
-  override var strokeWidth by int("stroke-width")
+  override var strokeWidth by number("stroke-width")
   override var strokeDash by int("stroke-dash")
   override var doubleBorder by bool("double-border")
 }
@@ -151,7 +154,7 @@ internal class D2LayoutEngineSpecImpl(
   override val layoutEngine = objects.enum(gradleProperties.layoutEngine)
   override val dagre = D2DagreSpecImpl(this)
   override val elk = D2ElkSpecImpl(this)
-  override val tala = D2TalaSpecImpl(this)
+  override val tala = D2TalaSpecImpl(this, objects, providers)
 
   override fun dagre(config: Action<D2DagreSpec>?) {
     layoutEngine.set(Dagre)
@@ -210,7 +213,17 @@ internal class D2DagreSpecImpl(parent: InternalPropertiesSpec) :
   override var edgeSep by int("dagre-edgesep")
 }
 
-internal class D2TalaSpecImpl(parent: InternalPropertiesSpec) :
-  D2TalaSpec, InternalPropertiesSpec by parent.child("tala") {
+internal class D2TalaSpecImpl(
+  parent: InternalPropertiesSpec,
+  objects: ObjectFactory,
+  providers: ProviderFactory,
+) : D2TalaSpec, InternalPropertiesSpec by parent.child("tala") {
   override var seeds by longList("tala-seeds")
+
+  // Written into the classes file rather than passed as CLI flags, so kept apart from the rest
+  internal val layout: InternalPropertiesSpec =
+    PropertiesSpecImpl(objects, providers, gradlePropertyPrefix)
+
+  override var hierarchical by layout.bool("hierarchical")
+  override var orthogonal by layout.bool("orthogonal")
 }

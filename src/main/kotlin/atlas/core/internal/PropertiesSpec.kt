@@ -59,7 +59,7 @@ internal class Delegate<T>(
     toString(value)?.let { spec.properties.put(key, it) }
 
   operator fun getValue(thisRef: Any?, property: KProperty<*>): T? =
-    spec.properties.get()[key]?.let(fromString)
+    spec.properties.orNull?.get(key)?.let(fromString)
 }
 
 internal fun InternalPropertiesSpec.bool(key: String): Delegate<Boolean> =

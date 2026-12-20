@@ -240,10 +240,7 @@ public interface D2DagreSpec : PropertiesSpec {
   public var edgeSep: Int?
 }
 
-/**
- * From running `d2 layout tala` in the CLI, where seeds is the engine's only setting. Requires D2
- * 0.9.0 or newer.
- */
+/** Settings for the TALA layout engine. Requires D2 0.9.0 or newer. */
 @AtlasDsl
 public interface D2TalaSpec : PropertiesSpec {
   /**
@@ -258,4 +255,21 @@ public interface D2TalaSpec : PropertiesSpec {
    * comma-separated list.
    */
   public var seeds: List<Long>?
+
+  /**
+   * Arranges projects in levels, which suits a dependency graph. Links bend at right angles unless
+   * [orthogonal] is false. Requires D2 0.12.0 or newer, and older versions fail on it. (default
+   * false)
+   *
+   * Also controlled by the `atlas.d2.layoutEngine.tala.hierarchical` Gradle property.
+   */
+  public var hierarchical: Boolean?
+
+  /**
+   * Set to false to draw links in [hierarchical] layouts as straight lines and curves, rather than
+   * bending them at right angles. Only used when [hierarchical] is true. (default true)
+   *
+   * Also controlled by the `atlas.d2.layoutEngine.tala.orthogonal` Gradle property.
+   */
+  public var orthogonal: Boolean?
 }

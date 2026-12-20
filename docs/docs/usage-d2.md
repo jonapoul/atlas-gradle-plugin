@@ -269,6 +269,23 @@ For reference, an ASCII chart looks like below. It (hopefully obviously) doesn't
          └───────┘     └────────────┘
 ```
 
+### groupGridColumns & groupGridGap
+
+``` kotlin
+atlas {
+  groupProjects = true
+
+  d2 {
+    groupGridColumns = 3
+    groupGridGap = 20
+  }
+}
+```
+
+Lays out the projects inside each group as a grid, rather than following the chart's layout. This tidies up groups of sibling projects with few links between them, like a `:feature` directory full of independent modules. `groupGridGap` is the space between cells, and defaults to 40.
+
+Only does anything if `atlas.groupProjects = true`, and needs D2 0.12.0 or newer.
+
 ### groupLabelLocation & groupLabelPosition
 
 ``` kotlin
@@ -523,6 +540,8 @@ atlas {
 
       tala {
         seeds = listOf(1L, 2L, 3L)
+        hierarchical = false
+        orthogonal = true // only used when hierarchical is true
       }
     }
   }
@@ -533,7 +552,7 @@ Defines the underlying engine used by D2 to organise the project nodes in each c
 
 - **Dagre**: default option.
 - **Elk**: Framework from Eclipse for diagram generation - also supported by [Mermaid](usage-mermaid.md). Charts with lots of links get tall, because each link between two layers adds `edgeEdgeBetweenLayers` of space. Lowering it, or turning on `mergeEdges`, tightens them up. Everything below `nodeSelfLoop` in the example needs D2 0.10.0 or newer, and older versions fail on the unknown flag.
-- **Tala**: D2's own engine, built for software architecture diagrams. It was a paid closed-source plugin until D2 0.9.0, which open sourced it and bundled it into the standard installation, so it now works out of the box. Its only setting is `seeds`: D2 lays the chart out once per seed and keeps the best complete result, so more seeds gives a tidier chart and a slower build. Layout is deterministic for a given set of seeds, which matters if you commit your charts. D2 takes at most 16 of them.
+- **Tala**: D2's own engine, built for software architecture diagrams. It was a paid closed-source plugin until D2 0.9.0, which open sourced it and bundled it into the standard installation, so it now works out of the box. `seeds` makes D2 lay the chart out once per seed and keep the best complete result, so more seeds gives a tidier chart and a slower build. Layout is deterministic for a given set of seeds, which matters if you commit your charts. D2 takes at most 16 of them. `hierarchical` arranges projects in levels, which suits a dependency graph, and `orthogonal = false` draws its links as straight lines and curves rather than right angles. Both need D2 0.12.0 or newer.
 
 Screenshots below are with all default settings.
 
@@ -643,7 +662,7 @@ atlas {
 }
 ```
 
-Style properties to be applied to all nodes (project shapes) and links by default, unless overridden by `linkTypes` or `projectTypes` config.
+Style properties to be applied to all nodes (project shapes) and links by default, unless overridden by `linkTypes` or `projectTypes` config. From D2 0.12.0, those always win, wherever the glob sits in the file.
 
 Each one is also a [Gradle property](usage-common.md#gradle-properties), e.g. `atlas.d2.globalProps.fontSize=15`. The globs below aren't, since `put` takes an arbitrary key.
 
@@ -666,3 +685,13 @@ Each one is also a [Gradle property](usage-common.md#gradle-properties), e.g. `a
     ```
 
     I'm not going to document all this in here, but [take a look at the D2 docs if you're interested](https://d2lang.com/tour/globs/). If you want to add them to your chart, `globalProps` is probably(?) the best place for it. This will add the glob property to the global `classes-d2.d2` file, which gets auto-imported into all project chart diagrams.
+
+!!! warning
+
+    D2 0.12.0 changed how globs behave, so check any you've added with `put` when upgrading:
+
+    - Selecting links needs an index: `(a -> b)[*].style.stroke` or `(a -> b)[0].style.stroke`, not `(a -> b).style.stroke`.
+    - `**.foo` now matches top-level objects as well as nested ones. Use `*.**.foo` for nested only.
+    - `*.foo.bar` only selects objects that already exist, rather than creating `foo` under every parent.
+
+    [D2's glob migration guide](https://github.com/d2lang/d2/blob/master/docs/globs.md) has more examples.

@@ -45,9 +45,9 @@ import org.gradle.work.DisableCachingByDefault
  * # app
  *
  * <!--region chart-->
- * ![chart](chart-graphviz.svg)
+ * ![Dependency chart for :app](chart-graphviz.svg)
  *
- * ![legend](../atlas/legend-graphviz.svg)
+ * ![Legend](../atlas/legend-graphviz.svg)
  * <!--endregion-->
  * ```
  *
@@ -121,9 +121,10 @@ public abstract class WriteReadme : DefaultTask(), AtlasGenerationTask, TaskWith
   private fun StringBuilder.appendContents() {
     val blocks =
       diagrams.get().flatMap { diagram ->
-        val chart = diagramContents(tag = "chart", file = diagram.chartFile.get().asFile)
+        val chartAlt = "Dependency chart for ${projectPath.get()}"
+        val chart = diagramContents(altText = chartAlt, file = diagram.chartFile.get().asFile)
         val legend =
-          diagram.legendFile.orNull?.asFile?.let { diagramContents(tag = "legend", file = it) }
+          diagram.legendFile.orNull?.asFile?.let { diagramContents(altText = "Legend", file = it) }
         listOfNotNull(chart, legend).filter { it.isNotBlank() }
       }
 
@@ -133,7 +134,7 @@ public abstract class WriteReadme : DefaultTask(), AtlasGenerationTask, TaskWith
     }
   }
 
-  private fun diagramContents(tag: String, file: File) =
+  private fun diagramContents(altText: String, file: File) =
     when (file.extension.lowercase()) {
       "md",
       "txt" -> {
@@ -153,7 +154,7 @@ public abstract class WriteReadme : DefaultTask(), AtlasGenerationTask, TaskWith
       else -> {
         val readmeFile = outputFile.get().asFile
         val relativePath = file.relativeTo(readmeFile.parentFile)
-        "![$tag]($relativePath)"
+        "![$altText]($relativePath)"
       }
     }.trim()
 

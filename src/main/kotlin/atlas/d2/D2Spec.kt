@@ -126,6 +126,24 @@ public interface D2Spec : AtlasSpec {
   public val fileFormat: Property<FileFormat>
 
   /**
+   * Lays out the projects inside each group as a grid with this many columns, rather than following
+   * the chart's layout. Tidies up groups of sibling projects with few links between them. Only used
+   * when [atlas.core.AtlasExtension.groupProjects] is true. Unset by default. Requires D2 0.12.0 or
+   * newer.
+   *
+   * Also controlled by the `atlas.d2.groupGridColumns` Gradle property.
+   */
+  public val groupGridColumns: Property<Int>
+
+  /**
+   * Space between the cells of each group's grid, in pixels. Only used when [groupGridColumns] is
+   * set. Unset by default, so D2 uses its own default of 40.
+   *
+   * Also controlled by the `atlas.d2.groupGridGap` Gradle property.
+   */
+  public val groupGridGap: Property<Int>
+
+  /**
    * Whether group labels sit inside, outside or on the border of their group. Only used when
    * [atlas.core.AtlasExtension.groupProjects] is true.
    *
@@ -285,11 +303,11 @@ public interface D2RootStyleSpec : PropertiesSpec {
   public var stroke: String?
 
   /**
-   * The width of the chart's border.
+   * The width of the chart's border, from 0 to 15. Decimals like `1.5` need D2 0.11.0 or newer.
    *
    * Also controlled by the `atlas.d2.rootStyle.strokeWidth` Gradle property.
    */
-  public var strokeWidth: Int?
+  public var strokeWidth: Number?
 
   /**
    * Draws the chart's border as a dashed line, with this as the gap between dashes.
@@ -450,9 +468,12 @@ public interface D2ThemeOverridesSpec : PropertiesSpec {
 }
 
 /**
- * Use this for any arbitrary global properties that you want to apply to all charts. These
- * properties will be appended to the bottom of the chart. Chances are, you'll want to use some
- * [globs](https://d2lang.com/tour/globs/) in here, so make sure to read the D2 docs on those.
+ * Use this for any arbitrary global properties that you want to apply to all charts. Chances are,
+ * you'll want to use some [globs](https://d2lang.com/tour/globs/) in here, so make sure to read the
+ * D2 docs on those.
+ *
+ * These are defaults: anything a project type or link type sets wins over them, since D2 0.12.0
+ * ranks a class value above a glob.
  */
 @AtlasDsl
 public interface D2GlobalPropsSpec : PropertiesSpec {

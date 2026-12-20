@@ -164,6 +164,13 @@ public interface ProjectTypeSpec : StyleSpec {
   public var fontSize: String?
 
   // -----------------------------------------------------------------------------------------
+  // D2 and Graphviz
+  // -----------------------------------------------------------------------------------------
+
+  /** Text shown when hovering over the node. Only shows in SVGs. */
+  public var tooltip: String?
+
+  // -----------------------------------------------------------------------------------------
   // D2 and Mermaid
   // -----------------------------------------------------------------------------------------
 
@@ -188,6 +195,12 @@ public interface ProjectTypeSpec : StyleSpec {
 
   /** A texture drawn over the node's background. */
   public var fillPattern: FillPattern?
+
+  /**
+   * The color of [fillPattern]. Only applies to [FillPattern.Dots] and [FillPattern.Lines].
+   * Requires D2 0.11.0 or newer.
+   */
+  public var fillPatternColor: String?
 
   /** The font of the node's label text. */
   public var font: Font?
@@ -343,9 +356,6 @@ public interface ProjectTypeSpec : StyleSpec {
 
   /** [https://graphviz.org/docs/attrs/target/](https://graphviz.org/docs/attrs/target/) */
   public var target: String?
-
-  /** [https://graphviz.org/docs/attrs/tooltip/](https://graphviz.org/docs/attrs/tooltip/) */
-  public var tooltip: String?
 
   /** [https://graphviz.org/docs/attrs/URL/](https://graphviz.org/docs/attrs/URL/) */
   public var url: String?

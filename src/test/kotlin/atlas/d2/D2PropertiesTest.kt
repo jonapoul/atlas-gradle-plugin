@@ -21,6 +21,7 @@ internal class D2PropertiesTest : ScenarioTest() {
     assertThat(classes)
       // groupLabelLocation used to read a mis-keyed property, so it was silently dropped
       .contentContains("label.near: border-bottom-center")
+      .contentContains("layout: grid { columns: 2; gap: 20 }")
       .contentContains("center: true")
       .contentContains("pad: 5")
       .contentContains("direction: down")

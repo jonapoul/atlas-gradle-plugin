@@ -1,7 +1,7 @@
 # sample-lib-kotlin-mp
 
 <!--region chart-->
-![chart](chart-graphviz.svg)
+![Dependency chart for :sample-lib-kotlin-mp](chart-graphviz.svg)
 
-![legend](../atlas/legend-graphviz.svg)
+![Legend](../atlas/legend-graphviz.svg)
 <!--endregion-->

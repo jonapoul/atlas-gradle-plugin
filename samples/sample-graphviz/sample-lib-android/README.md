@@ -1,7 +1,7 @@
 # sample-lib-android
 
 <!--region chart-->
-![chart](chart-graphviz.svg)
+![Dependency chart for :sample-lib-android](chart-graphviz.svg)
 
-![legend](../atlas/legend-graphviz.svg)
+![Legend](../atlas/legend-graphviz.svg)
 <!--endregion-->

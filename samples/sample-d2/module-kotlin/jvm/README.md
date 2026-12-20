@@ -1,5 +1,5 @@
 # sample-lib-kotlin-jvm
 
 <!--region chart-->
-![chart](chart-d2.svg)
+![Dependency chart for :module-kotlin:jvm](chart-d2.svg)
 <!--endregion-->

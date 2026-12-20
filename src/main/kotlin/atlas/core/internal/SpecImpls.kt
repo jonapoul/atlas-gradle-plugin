@@ -194,6 +194,9 @@ constructor(
       Mermaid to "font-size",
     )
 
+  // D2 and Graphviz
+  override var tooltip by styleProperties.string(D2 to "tooltip", Graphviz to "tooltip")
+
   // D2 and Mermaid
   override var opacity by styleProperties.float(D2 to "style.opacity", Mermaid to "opacity")
 
@@ -203,6 +206,7 @@ constructor(
   override var borderRadius by styleProperties.int(D2 to "style.border-radius")
   override var doubleBorder by styleProperties.bool(D2 to "style.double-border")
   override var fillPattern by styleProperties.enum<FillPattern>(D2 to "style.fill-pattern")
+  override var fillPatternColor by styleProperties.string(D2 to "style.fill-pattern.color")
   override var font by styleProperties.enum<Font>(D2 to "style.font")
   override var italic by styleProperties.bool(D2 to "style.italic")
   override var multiple by styleProperties.bool(D2 to "style.multiple")
@@ -252,7 +256,6 @@ constructor(
   override var sortv by styleProperties.int(Graphviz to "sortv")
   override var style by styleProperties.enum<NodeStyle>(Graphviz to "style")
   override var target by styleProperties.string(Graphviz to "target")
-  override var tooltip by styleProperties.string(Graphviz to "tooltip")
   override var url by styleProperties.string(Graphviz to "URL")
   override var vertices by styleProperties.string(Graphviz to "vertices")
   override var width by styleProperties.number(Graphviz to "width")
@@ -305,6 +308,7 @@ constructor(
 
   // D2 and Graphviz
   override var fontSize by styleProperties.string(D2 to "style.font-size", Graphviz to "fontsize")
+  override var tooltip by styleProperties.string(D2 to "tooltip", Graphviz to "tooltip")
 
   // D2 and Mermaid
   override var opacity by styleProperties.float(D2 to "style.opacity", Mermaid to "opacity")
@@ -378,7 +382,6 @@ constructor(
   override var tailTooltip by styleProperties.string(Graphviz to "tailtooltip")
   override var tailUrl by styleProperties.string(Graphviz to "tailURL")
   override var target by styleProperties.string(Graphviz to "target")
-  override var tooltip by styleProperties.string(Graphviz to "tooltip")
   override var url by styleProperties.string(Graphviz to "URL")
   override var weight by styleProperties.number(Graphviz to "weight")
   override var xLabel by styleProperties.string(Graphviz to "xlabel")

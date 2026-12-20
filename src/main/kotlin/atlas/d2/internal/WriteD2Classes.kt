@@ -40,9 +40,13 @@ public class D2ClassesConfig(
   public val direction: Direction? = null,
   public val displayLinkLabels: Boolean? = null,
   public val globalProps: Map<String, String>? = null,
+  public val groupGridColumns: Int? = null,
+  public val groupGridGap: Int? = null,
+  public val hierarchical: Boolean? = null,
   public val layoutEngine: LayoutEngine? = null,
   public val linkTypes: List<LinkType> = emptyList(),
   public val location: Location? = null,
+  public val orthogonal: Boolean? = null,
   public val projectTypes: List<ProjectType> = emptyList(),
   public val pad: Int? = null,
   public val position: Position? = null,
@@ -59,9 +63,13 @@ internal fun AtlasContext.toConfig() =
     direction = d2.direction.orNull,
     displayLinkLabels = config.displayLinkLabels,
     globalProps = d2.globalProps.properties.orNull,
+    groupGridColumns = d2.groupGridColumns.orNull,
+    groupGridGap = d2.groupGridGap.orNull,
+    hierarchical = d2.layoutEngine.tala.hierarchical,
     layoutEngine = d2.layoutEngine.layoutEngine.orNull,
     linkTypes = linkTypes,
     location = d2.groupLabelLocation.orNull,
+    orthogonal = d2.layoutEngine.tala.orthogonal,
     projectTypes = projectTypes,
     pad = d2.pad.orNull,
     position = d2.groupLabelPosition.orNull,
@@ -92,7 +100,7 @@ private fun IndentedStringBuilder.appendClass(type: ProjectType) =
     indent {
       val properties = mapOf("style.fill" to color) + type.properties(D2)
       properties.sortedByKeys().forEach { (key, value) ->
-        appendLine("$key: \"$value\"")
+        appendLine("$key: ${d2Value(key, value)}")
       }
     }
     appendLine("}")
@@ -102,12 +110,17 @@ private fun IndentedStringBuilder.appendLink(config: D2ClassesConfig, type: Link
   appendLine("${type.classId} {")
   indent {
     for ((key, value) in linkAttributes(config, type)) {
-      val quoted = if (key == "label") value.d2Quoted() else "\"$value\""
-      appendLine("$key: $quoted")
+      appendLine("$key: ${d2Value(key, value)}")
     }
   }
   appendLine("}")
 }
+
+// Free text, so read literally rather than risk a quote or a `$` breaking the file
+private fun d2Value(key: String, value: String?): String =
+  if (value != null && key in FREE_TEXT_KEYS) value.d2Quoted() else "\"$value\""
+
+private val FREE_TEXT_KEYS = setOf("label", "tooltip")
 
 private fun linkAttributes(config: D2ClassesConfig, link: LinkType): List<Pair<String, String>> {
   val attrs = mutableMapOf<String, String>()
@@ -118,7 +131,8 @@ private fun linkAttributes(config: D2ClassesConfig, link: LinkType): List<Pair<S
     Dashed -> attrs["style.stroke-dash"] = "4"
     Dotted -> attrs["style.stroke-dash"] = "2"
     Invisible -> attrs["style.opacity"] = "0"
-    Bold -> attrs["style.stroke-width"] = "3"
+    // D2 0.11 thinned the default stroke from 2 to 1.5, so this keeps bold links in proportion
+    Bold -> attrs["style.stroke-width"] = "2.5"
     // D2 has no tapered links, so they're drawn like any other solid one
     Solid,
     Tapered,
@@ -140,9 +154,19 @@ private fun linkAttributes(config: D2ClassesConfig, link: LinkType): List<Pair<S
 
 private fun IndentedStringBuilder.appendContainer(config: D2ClassesConfig) {
   appendLine("$CONTAINER_CLASS {")
-  indent { appendGroupLabelSpecifier(config) }
+  indent {
+    appendGroupLabelSpecifier(config)
+    appendGroupGrid(config)
+  }
   appendLine("}")
 }
+
+private fun IndentedStringBuilder.appendGroupGrid(config: D2ClassesConfig) =
+  with(config) {
+    val columns = groupGridColumns ?: return@with
+    val gap = groupGridGap?.let { "; gap: $it" }.orEmpty()
+    appendLine("layout: grid { columns: $columns$gap }")
+  }
 
 private fun IndentedStringBuilder.appendHidden() {
   appendLine("$HIDDEN_CLASS {")
@@ -176,6 +200,7 @@ private fun IndentedStringBuilder.appendGroupLabelSpecifier(config: D2ClassesCon
 private fun IndentedStringBuilder.appendStyles(config: D2ClassesConfig) =
   with(config) {
     direction?.let { appendLine("direction: $it") }
+    appendLayout(config)
 
     if (rootStyle.isEmpty()) return@with
     appendLine("style: {")
@@ -185,6 +210,16 @@ private fun IndentedStringBuilder.appendStyles(config: D2ClassesConfig) =
       }
     }
     appendLine("}")
+  }
+
+private fun IndentedStringBuilder.appendLayout(config: D2ClassesConfig) =
+  with(config) {
+    if (layoutEngine != LayoutEngine.Tala || hierarchical != true) return@with
+    if (orthogonal == null) {
+      appendLine("layout: hierarchical")
+    } else {
+      appendLine("layout: hierarchical { orthogonal: $orthogonal }")
+    }
   }
 
 private fun IndentedStringBuilder.appendVars(config: D2ClassesConfig) =
