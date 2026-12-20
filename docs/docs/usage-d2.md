@@ -666,3 +666,13 @@ Each one is also a [Gradle property](usage-common.md#gradle-properties), e.g. `a
     ```
 
     I'm not going to document all this in here, but [take a look at the D2 docs if you're interested](https://d2lang.com/tour/globs/). If you want to add them to your chart, `globalProps` is probably(?) the best place for it. This will add the glob property to the global `classes-d2.d2` file, which gets auto-imported into all project chart diagrams.
+
+!!! warning
+
+    D2 0.12.0 changed how globs behave, so check any you've added with `put` when upgrading:
+
+    - Selecting links needs an index: `(a -> b)[*].style.stroke` or `(a -> b)[0].style.stroke`, not `(a -> b).style.stroke`.
+    - `**.foo` now matches top-level objects as well as nested ones. Use `*.**.foo` for nested only.
+    - `*.foo.bar` only selects objects that already exist, rather than creating `foo` under every parent.
+
+    [D2's glob migration guide](https://github.com/d2lang/d2/blob/master/docs/globs.md) has more examples.
