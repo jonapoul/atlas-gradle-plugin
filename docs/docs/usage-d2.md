@@ -643,7 +643,7 @@ atlas {
 }
 ```
 
-Style properties to be applied to all nodes (project shapes) and links by default, unless overridden by `linkTypes` or `projectTypes` config.
+Style properties to be applied to all nodes (project shapes) and links by default, unless overridden by `linkTypes` or `projectTypes` config. From D2 0.12.0, those always win, wherever the glob sits in the file.
 
 Each one is also a [Gradle property](usage-common.md#gradle-properties), e.g. `atlas.d2.globalProps.fontSize=15`. The globs below aren't, since `put` takes an arbitrary key.
 

@@ -450,9 +450,12 @@ public interface D2ThemeOverridesSpec : PropertiesSpec {
 }
 
 /**
- * Use this for any arbitrary global properties that you want to apply to all charts. These
- * properties will be appended to the bottom of the chart. Chances are, you'll want to use some
- * [globs](https://d2lang.com/tour/globs/) in here, so make sure to read the D2 docs on those.
+ * Use this for any arbitrary global properties that you want to apply to all charts. Chances are,
+ * you'll want to use some [globs](https://d2lang.com/tour/globs/) in here, so make sure to read the
+ * D2 docs on those.
+ *
+ * These are defaults: anything a project type or link type sets wins over them, since D2 0.12.0
+ * ranks a class value above a glob.
  */
 @AtlasDsl
 public interface D2GlobalPropsSpec : PropertiesSpec {
