@@ -332,9 +332,13 @@ internal class D2WriterTest {
         'feature': ':feature' {
           class: container
           'Label': ':Label'
+          'grid-map': ':grid-map'
+          'layout': ':layout'
           'style': ':style'
         }
         'feature'.'style' -> 'feature'.'Label' { class: link-implementation }
+        'feature'.'style' -> 'feature'.'grid-map' { class: link-implementation }
+        'feature'.'style' -> 'feature'.'layout' { class: link-implementation }
         vars: {
           d2-legend: {
             project-dummy1.class: hidden
@@ -377,8 +381,20 @@ internal class D2WriterTest {
   }
 
   private object KeywordNamedProjects : ProjectLayout {
-    override val projects = setOf(typedProject(":feature:Label"), typedProject(":feature:style"))
-    override val links = setOf(projectLink(fromPath = ":feature:style", toPath = ":feature:Label"))
+    // `layout` and `grid-map` are reserved from D2 0.12.0
+    override val projects =
+      setOf(
+        typedProject(":feature:Label"),
+        typedProject(":feature:style"),
+        typedProject(":feature:layout"),
+        typedProject(":feature:grid-map"),
+      )
+    override val links =
+      setOf(
+        projectLink(fromPath = ":feature:style", toPath = ":feature:Label"),
+        projectLink(fromPath = ":feature:style", toPath = ":feature:layout"),
+        projectLink(fromPath = ":feature:style", toPath = ":feature:grid-map"),
+      )
   }
 
   private object D2AbcWithLinkStyles : ProjectLayout by Abc {

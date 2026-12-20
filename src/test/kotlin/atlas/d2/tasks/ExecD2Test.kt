@@ -13,6 +13,7 @@ import atlas.test.scenarios.D2CliFlags
 import atlas.test.scenarios.D2CustomLayoutEngine
 import atlas.test.scenarios.D2FailOnProjectRepos
 import atlas.test.scenarios.D2PinnedVersion
+import atlas.test.scenarios.D2ReservedNames
 import atlas.test.scenarios.D2WithProjectRepositories
 import atlas.test.scenarios.GroovyD2PreferSettings
 import atlas.test.writeFakeD2
@@ -146,6 +147,16 @@ internal class ExecD2Test : ScenarioTest() {
   @Test
   fun `Download d2 when settings repositories are preferred`() = GroovyD2PreferSettings {
     assertD2Downloaded()
+  }
+
+  @Test
+  @RequiresD2
+  fun `Render projects named after reserved D2 keywords`() = D2ReservedNames {
+    assertThatTask("execD2Chart").buildsSuccessfully().allTasksSuccessful()
+
+    assertThat(rootDir)
+      .childExists("feature/layout/chart-d2.svg")
+      .childExists("feature/grid-map/chart-d2.svg")
   }
 
   @Test
