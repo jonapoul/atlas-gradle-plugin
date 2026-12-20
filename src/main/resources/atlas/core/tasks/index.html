@@ -138,6 +138,7 @@
   <select id="framework" hidden></select>
   <input id="filter" type="search" placeholder="Filter projects (/)" autofocus>
   <label><input id="deep" type="checkbox"> Match dependencies</label>
+  <label><input id="fuzzy" type="checkbox" checked> Fuzzy search</label>
   <span class="stats" id="stats"></span>
 </header>
 <main>
@@ -204,6 +205,7 @@
   const frameworkSelect = document.getElementById("framework");
   const filter = document.getElementById("filter");
   const deep = document.getElementById("deep");
+  const fuzzyToggle = document.getElementById("fuzzy");
   const stats = document.getElementById("stats");
   const previewTitle = document.getElementById("preview-title");
   const previewPane = document.getElementById("preview");
@@ -336,6 +338,7 @@
     const params = new URLSearchParams();
     if (filter.value) params.set("q", filter.value);
     if (deep.checked) params.set("deep", "1");
+    if (!fuzzyToggle.checked) params.set("fuzzy", "0");
     if (!frameworkSelect.hidden) params.set("framework", frameworkSelect.value);
     if (sortKey !== "path" || sortDir !== "asc") {
       params.set("sort", sortKey);
@@ -354,6 +357,7 @@
     const params = new URLSearchParams(location.hash.slice(1));
     filter.value = params.get("q") || "";
     deep.checked = params.get("deep") === "1";
+    fuzzyToggle.checked = params.get("fuzzy") !== "0";
     if (frameworks.includes(params.get("framework"))) frameworkSelect.value = params.get("framework");
     if (document.querySelector('th[data-key="' + params.get("sort") + '"]')) sortKey = params.get("sort");
     if (params.get("dir") === "desc") sortDir = "desc";
@@ -378,6 +382,10 @@
     select(next, true);
   }
 
+  function matches(text, query) {
+    return fuzzyToggle.checked ? fuzzy(text, query) : text.toLowerCase().includes(query);
+  }
+
   function fuzzy(text, query) {
     let i = 0;
     for (const ch of text.toLowerCase()) {
@@ -389,6 +397,10 @@
 
   function matchIndices(text, query) {
     const lower = text.toLowerCase();
+    if (!fuzzyToggle.checked) {
+      const start = lower.indexOf(query);
+      return start < 0 ? [] : Array.from(query, (_, k) => start + k);
+    }
     const hits = [];
     for (let j = 0; j < lower.length && hits.length < query.length; j++) {
       if (lower[j] === query[hits.length]) hits.push(j);
@@ -419,8 +431,8 @@
     const terms = filter.value.toLowerCase().split(/\s+/).filter(Boolean);
     const visible = shown
       .filter(c => deep.checked
-        ? c.mentions.some(m => terms.every(t => fuzzy(m, t)))
-        : terms.every(t => fuzzy(c.path, t) || fuzzy(c.type, t)))
+        ? c.mentions.some(m => terms.every(t => matches(m, t)))
+        : terms.every(t => matches(c.path, t) || matches(c.type, t)))
       .sort((a, b) => {
         const x = a[sortKey], y = b[sortKey];
         const order = x < y ? -1 : x > y ? 1 : 0;
@@ -490,6 +502,7 @@
   });
   filter.addEventListener("input", render);
   deep.addEventListener("change", render);
+  fuzzyToggle.addEventListener("change", render);
   document.addEventListener("keydown", e => {
     if (e.key === "/" && document.activeElement !== filter) {
       e.preventDefault();
